@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure & Simple - Gluten-Free Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+         font-family: 'Inter', sans-serif; background: white; 
+        }
+       
+        
+        .card-hover{ 
+         transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        .card-hover:hover {
+             transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+             }
+        .images { 
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          align-items: center;
+        }
+        .images img{
+          border-radius: 50%;
+        }
+        .img1{
+          height: 150px;
+          width: 150px;
+        }
+        .img2{
+          height: 165px;
+          width: 150px;
+        }
+        .img3{
+          height: 120px;
+          width: 150px;
+        }
+        .img4{
+          height: 200px;
+          width: 210px;
+        }
+        .img5{
+          height: 300px;
+          width: 150px;
+        }
+        .head{
+            background-color: rgb(14, 151, 14);
+        }
+    </style>
+</head>
+<body class="">
+   
+    <div class="text-white py-2 text-sm head">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <ul class="flex space-x-6 mb-0">
+                    <li class="flex items-center">
+                        <i class="fas fa-envelope mr-2"></i>
+                        <span>info@gmail.com</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-phone mr-2"></i>
+                        <span>+212 523-14-76-90</span>
+                    </li>
+                </ul>
+                <ul class="flex space-x-6 mb-0">
+                    <li class="flex items-center cursor-pointer transition-colors">
+                        <i class="fas fa-user mr-2"></i>
+                        <span>My Account</span>
+                    </li>
+                    <li class="flex items-center cursor-pointer transition-colors" onclick="toggleWishlist()">
+                        <i class="fas fa-heart mr-2"></i>
+                        <span>Wish List</span>
+                    </li>
+                    <li class="flex items-center cursor-pointer transition-colors" onclick="toggleCart()">
+                        <i class="fas fa-arrow-right-from-bracket mr-2"></i>
+                        <span>CheckOut</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+ 
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <img src="https://cdn3.f-cdn.com/contestentries/1895182/43095132/602ea696c9af2_thumb900.jpg" alt="Farmer's Village Logo" class="h-10 w-auto" onerror="this.src=''; this.alt='Farmer\'s Village Logo'; this.style.display='none';">
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" onclick="showSection('home')" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">Home</a>
+                    <a href="#about" onclick="showSection('about')" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">About Us</a>
+                    <a href="#products" onclick="showSection('products')" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">Products</a>
+                    <a href="#contact" onclick="showSection('contact')" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">Contact Us</a>
+                    <a href="#blog" onclick="showSection('blog')" class="nav-link text-gray-700 hover:text-purple-600 font-medium transition-colors">Blog</a>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-purple-600 transition-colors">
+                        <span class="text-xl">🛒</span>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+ 
+    <header id="home" class="py-8 relative">
+        <img src="https://i.pinimg.com/1200x/79/34/02/7934026de598c3d54f761481a044bfad.jpg" alt="Farm products banner" class="w-3/4 mx-auto object-cover rounded-xl shadow-lg" onerror="this.src=''; this.alt='Farm products banner failed to load'; this.style.display='none';">
+    </header>
+
+
+    <section id="about" class="py-16 bg-gray-50 hidden">
+        <div class="container mx-auto px-6">
+            <div class="w-full">
+                <img src="https://i.pinimg.com/1200x/79/34/02/7934026de598c3d54f761481a044bfad.jpg" alt="Farm products banner" class="w-full h-auto rounded-xl shadow-lg" onerror="this.src=''; this.alt='Farm products banner failed to load'; this.style.display='none';">
+            </div>
+        </div>
+    </section>
+
+    <nav id="products" class="bg-white shadow-md sticky top-0 z-50 hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-6 py-4 flex-wrap">
+                <button onclick="showCategory('all')" class="nav-btn px-6 py-2 rounded-full bg-purple-100 text-purple-700 font-medium transition-colors hover:bg-purple-200 mb-2">All Products</button>
+                <button onclick="showCategory('salty')" class="nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100 mb-2">Salty Grocery</button>
+                <button onclick="showCategory('sweet')" class="nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100 mb-2">Sweet Grocery</button>
+                <button onclick="showCategory('morocco')" class="nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100 mb-2">Products from Morocco</button>
+                <button onclick="showCategory('drinks')" class="nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100 mb-2">Drinks</button>
+                <button onclick="showCategory('diet')" class="nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100 mb-2">Special Diets</button>
+            </div>
+        </div>
+    </nav>
+   
+<div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold mb-2">Welcome Back</h2>
+            <p class="text-gray-600">Sign in to your account</p>
+        </div>
+        
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                <input type="email" id="login-email" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                       placeholder="Enter your email">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                <input type="password" id="login-password" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                       placeholder="Enter your password">
+            </div>
+            
+            <div class="flex items-center justify-between">
+                <label class="flex items-center">
+                    <input type="checkbox" class="rounded border-gray-300 text-green-500 focus:ring-green-500">
+                    <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                </label>
+                <a href="#" class="text-sm text-green-500 hover:text-green-600">Forgot password?</a>
+            </div>
+            
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <div class="flex items-center">
+                    <span class="text-yellow-600 mr-2">⚠️</span>
+                    <span class="text-sm text-yellow-800">Demo Mode - Login functionality is simulated</span>
+                </div>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button type="button" onclick="closeLogin()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Cancel</button>
+                <button type="submit" class="flex-1 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors">Sign In</button>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-sm text-gray-600">
+                    Don't have an account? 
+                    <a href="#" onclick="showSignup()" class="text-green-500 hover:text-green-600 font-medium">Sign up</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="signup-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold mb-2">Create Account</h2>
+            <p class="text-gray-600">Join our gluten-free community</p>
+        </div>
+        
+        <form onsubmit="handleSignup(event)" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                    <input type="text" id="signup-firstname" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                    <input type="text" id="signup-lastname" required 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                <input type="email" id="signup-email" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                <input type="password" id="signup-password" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                <input type="password" id="signup-confirm-password" required 
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+            
+            <label class="flex items-center">
+                <input type="checkbox" required class="rounded border-gray-300 text-green-500 focus:ring-green-500">
+                <span class="ml-2 text-sm text-gray-600">I agree to the <a href="#" class="text-green-500 hover:text-green-600">Terms & Conditions</a></span>
+            </label>
+            
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <div class="flex items-center">
+                    <span class="text-yellow-600 mr-2">⚠️</span>
+                    <span class="text-sm text-yellow-800">Demo Mode - Signup functionality is simulated</span>
+                </div>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button type="button" onclick="closeSignup()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Cancel</button>
+                <button type="submit" class="flex-1 bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors">Create Account</button>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-sm text-gray-600">
+                    Already have an account? 
+                    <a href="#" onclick="showLogin()" class="text-green-500 hover:text-green-600 font-medium">Sign in</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+    <main class="container mx-auto px-6 py-12">
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="product-card salty card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class=" flex items-center justify-center">
+                    <img src="https://www.allrecipes.com/thmb/WdQzwYsrWX0-6zRprlfn7OitWN8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/81548-roasted-chickpeas-ddmfs-0442-1x2-hero-295c03efec90435a8588848f7e50f0bf.jpg" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Roasted Chickpea Snacks</h3>
+                    <p class="text-gray-600 mb-4">Crunchy roasted chickpeas seasoned with herbs and spices. High protein and fiber.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">40.50DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card salty morocco card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-center">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxEQEBUSExAVFRUTFxYXGBcXFRUVFRUXGRYWFxUWGBYZHSogHRolGxcXITUhJSkrLi4uGB8zODMtNyktLisBCgoKDg0OGxAQGi0mHyYrNzIyKzUyKy0tKy8tNystKy0tMDUtLzItLS0rLS0tKy0tLy0tLSstLS0tLy0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAwADAQEAAAAAAAAAAAAABAUGAgMHAQj/xABIEAABAwEFAwgGBgcHBQEAAAABAAIRAwQFEiExBkFREyIyYXFygbEHM1KRobIjNEJzwdEUQ2KCkpPwFSRUosLS4VODw9PxF//EABoBAQADAQEBAAAAAAAAAAAAAAACAwQBBQb/xAAxEQACAQIEBAQFBAMBAAAAAAAAAQIDEQQhM3ESMTJRE0FhgSJSkbHwBaHR4RQ0wSP/2gAMAwEAAhEDEQA/APcUREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAFwq1WsBc5waBqSQAO0lc15/6YnkWVgnKXk8Mg2PMoCTfvpSuyykt5cVHDcwhw38JO7WFmKnpqFQkULKDG9z3eTms+BK8LtoJcSASOKm3M4NBkxPHJdB6vW9Kt5OPNFkYOulVcfeK0fBRn+ky9f+tZh2UXDzJWFFdntj3r660s9rzTIGjvL0r3rTMfpLZPs0qUf5mKrd6Xb4n644f9qy/jRWYvYh5GHNQRZH+wVxtHbG2Z6W73nO2u/lWT/0rRWX0hXuWh36bSdI+1SZPjhpheUNsdT2He4rT2C0twAOBBGstP5ImhZm+peke9x+tsbu2jU/B4U6h6Vrc31lns9T7vFT+ao5efC10vbA7ZC4PtNM6VG+8KWRw9Ru703WRxitRNPiWuc75mNA963dw7VWK3D6C0McfZxNx+6c/BfkS0iHHtK0OyRw1GmYkiM1wH60RRrscTQpkmSWMJJ1JwjNSVwBERAEREAREQBERAEREAREQBERAFR7V7OMt9MMe6MJnMEgzEggEcFeIgPz/fdx/o9QtDGCCdW7h1R/ys/Ws7Ru8N3kt9tpbeUttYgEhowiN8ZZe5Yq3VjoWxnx+K86vOUZZGynFNESpZyBPJjPi+fhkp9lu2oW5UqY7Zn4FLFeVJ2BrpGHI64TGhnQLRU71s4+2z+L/lclP4USUczJXxZajGyabO1oMj3kqLZKjSM8jwIz81rrwr0bQwtbgPXuB7Vl7ZcDnZtcGu4t0PuVLmnk8vUmkSKLZyG9WouB8ZubHWXLJWRtSlVAqlwAM6yHcIPArX077pxmcuIHwyVkafqHEqql2O5QgNpkDKZOfvXJ1IDI02A8RztNdytqNelmWx1DRVdpt+J8NpmGTJmZO/Xcp1WlH4SMYvzOLLuDj0Bn+yPyWs2b9HjbYQ95DQ3Dq0Yon7LhDgYBGo3FUdgts58m7Lg0let+jy0h9ncPtB09cHd8Cp4STlzKq6SRp7PSDGNYNGgNHgIXYiLcZQiIgCIiAIiIAiIgCIiAIiIAiIgCpdqLzNCjzTDn5TwG89qulgfSJXOKPZaPx/NV1ZcMW0Tpx4pWPOL9vgU6kyZXVYrpfaIcdToOHWVBN2VbRULxSqOa140pvcDEE6DrW3uihWa0/QVZ+6f+S8uc5Sasb5xUFYgWbZsjpGez+phdF67MMfSJww4SRBO7RaRza/8Ah638qp+Srryp2ssOGy1ySN1Gr/tXYxd+RXddyJd9zUqNFoLc4G8yTvUhtkbwXOpZrTI/uteIH6mp/tXNtntH+Grfyan5LFXjNydkWRa7md2ksgbTxx0SJj2TkfOfBTbk2cpOYDnB524gzoRIXffVhtD6FRostcktMAUahMxl9ld+yzbSKQa+y12YWtEOpVAdM9Wq/DqTpviXmdlJeTOdbZ5gENJHkq2vcL29EYt5yE+C0ruXLoFJwHEsd+S67bSrlsNdgPcPuk6KdlytYcXqU90VGglpAyWtuW28i8PHYescF5mK7rPWeHgt5xOemecytPdV6NfoVXTnUpzOVIqSueyU3hwBGhEjsK5Ku2eqYrMw9o9xKsV7qd0ecwiIunAiIgCIiAIiIAiIgCIiAIiIAqDaU/R1R+yPwV+s9tIOZV7o8NFVX03sWUdSO5U7Jepf94fkYtDTKz2yfqX/AHjvkYr8PhpOeQJyzOXAcVlw2lEvxetLc7pReY229rVacb6NWqzE86VHBrKbeixrWkjGd5Gcgydw3903g2rZ2VC8OOAF5ALRIBDzhOgxNd7lo2M7y5kt64ysh/8AoNnLGOwun9GrWio0EE0+S1p5xLjD40yAOhC6LftrXs1Opy9jYyqKNKvTa20Yqbqb69Og4PfyYLXMNVpORB3Jws4bgFdzCsRY9sK1obRbQsbX1qra78Lq+CjydGoKZqMq8nLw9zm4eaMjJiM7O6dqDa+S5CzlzX06VWq59QM5JlRxbAEHG4YXmMhzdc0swaeUJWfobRuNlfanWYtpw00RjDqlfES1jcAHMJODKT0upcq21NBtZlEZmqKDqZmA9lZ2EEHiNY3jTQwszpcvPWsttPTbytPmjoncOK1D1mdqPWU+6fNZcVpv2+5qwWsvf7Gn2dAFnZHX5lWSrtn/AKuzx8yrFbqfStjNV63uERFMrCIiAIiIAiIgCIiAIiIAiIgCze0uP6XIYOTG84sUjdERG+VpFnNpX5VRB6AM5RqBGsz4R1qqtpvYso6kdys2U9S77w/KxWN8UnvstVrOkWOiNTlmB1kSPFV2ynqXfeO+Viv6azYXSjsXYrWlueUWO8XOs1KjTcC9z3NjMFjHF1QVObmWgYSeMkHPJb3Z+yOdSJqPNRr2GnicDTe8ZteSATAMCM5EeK52vZKxVanKOow4mXYXPYHHLpBpAjIH/wClXNNgaA1oAAyAAgAdQCvtZspk00vQoKtyWYPc79FH0fRyeQ4PpChUBbMPHJNAiCOrFJUZ2y1kpU6rGWUuDhRkGpWc4inUD2Ma8uLmta5ocGtIHUtM9Ra9spsIDnAF2QG8kAugDsBPgukCnfsrZHk0zRe1rC+o1zKlZhBrEms1j2vBawkZ0xzd8KYbnoBzXMs5abMxopcmXsDmshzKZwkBzcX2TOh4qXd940q7Q+m8OB7QQRqCDmCOBCsGodRR0tn7PkzkDgdhqcm59Q0mvipDcB5rWgvPN4kGObl22K5bOC2KDgA2k9uIuJYaT3upDPouHKOy4GNAroIuXB1vWZ2mjlac6Yc/4lpXrNbSAGtTBmCM4zOvBZcXp+6+5rwWstn9jV3IAKDIMjPq+0VOUO6D9CzMnXUQekdymLfDpRlqdT3CIikQCIiAIiIAiIgCIiAIiIAiIgCz21HQqdwfMN60Kzu1R+jqdwfMFVW05bFlHUjuir2T9S77x3ysV/TVBsn6g/eO8mrne99GiDhiG6k5NHac/Ik7lloSUaMWy/EputK3c0CKiui+8bmse5ri+cLmiBl+zJIkh0HfhV45aItSzRneWRmNqr7fSq0rPShrqsk1CWxTaN4a4jE4mBA0kHeFS2i6S9hY9+LlHuLiBhgPpvpvIz1hy43vaw4TUc2BUquJfGANDXkB0/ZlzW9igXHVea7sNMss5aHMIdLZyDmOBJ5wcXaQBh4FefXqOb4lyX59ScKak1l+5a3RdJsraQp1JLQGvkYQ8D7UCYIGnYPHZ3dasQg6j4rz603g+z1zBxU3RkfsOO4HcCd24n3aGwXuwYHSec4NjeJIB8/JQw9WSnzyZ18F5Lk1+fua8IV8Co70v8MOGmA4j3e9elKSjmyltJXZcPWZ2lP09LMjL7OZ1OgUy4b8/SS9jmFr2RPskHQg/hPBVu11TDVpmSIGo16RmFmxcl4XEuV19zXgHxVVbszaXR6hmpyOuupUxQ7o9QzXTfrqdVMW+PJGWfUwiIpEQiIgCIiAIiIAiIgCIiAIiIAs7tX6up3B8wWiWa2rqDDUbBnk2mY5vTA149Sqr6ctiyjqR3RXbK+oPfd5NVZeLQeUY9oeCC6CJB5xgEdoVpst6g993k1U7LS8Vi5zQQQG5RLpfWwADiYHuXnNXo0zTWqOFaW58slkZTqh+eLAzfkC2QY/iW4q9ErH2hge8johhGLiGkGcpzEhsHgVr655p7CtGEUs+L0/6U1JRduH85Hn982GnXaWPJDXAtygGXFpkHjLQuhjeQxYcqeHLPouEAdsrlbGufU1htMTIBcXPcJAa1slxDc8vaC6aNjqWkxiwtZlzsOKfaLWk59p3eC8rhm1Z8i6vWjF/BG7vl/fp5FfabQ05EHPfhJEHWYEfFWF2iSymHgua4OOeeHLCT1zHuJWZr2p4rPAdzabnNGWRglsx4T7ld3TeT8dMuiMWE5biRPkD4danT+F2RsX6RXqLxq9ndeXNen5c9UvCoW0XuGoa4jtgwsJedRzaOI9J5DW9Q1LvcI8VurxIFF5OmE+RWEvt3KMaR9kmeqRE/1xW/GN8SMeBp0514+I/budOxlvItgpGTiD4P7uIz/CrjbPps7v+orNbIZ3myNwqE9XMIHmtLtl6yn3R8xWWf8Aqvf+D1a9KnTx6UFb4b++Ztbj+r0+6pyh3OPoKcCMtFMXsw6UeBU6nuERFIgEREAREQBERAEREAREQBERAFnNrJwVOGBvbOILRrO7V+rqdxvzKqvpy2LaOpHdFXst6g993k1UL6rG4y0npljCdGBxc+o4eBdB4YQNTN9sr6g993k1SDcFnJacHRLnAS4iXOxE4SYPOz6islOnx0YL0LMVqy3Ke0vaWsdyTm5AMfvaJiHRMNgA55aaEStbaeg7sPkq9txUYALSYJMkmZJkmVZvaSIWijTcFZmfPzPPBaKbhzbPWy/WU3NLweBLXSNOiRGWYVjddAtBcSDjzkswVNTk8DLx/NWz9n2coKmN2MauENxDg4AQR4SpP9nDiVllhptnYPO7PIL1s5pWmsw/9Rzh3Xkub8CrbZqhytakz9oOPY0yfKPFb207MUKocKjcWIyTo7qAcMwAMsko7J0Wua5nMwEGGgZxxJz4e4KMcJNSuz35/raeG4FF8drem/8ARe22nipObxBCzdWx0aQlzzI7M/3YzHwWqcyRChWi6mPEOE+Y7DC1V6Tm00fPtLn5mXuevZzbGtp0gx3PcYAGIYSCcuGXZK5bZetZ3R8zldWPZ+jRqco3EXCdTOog5QqXbH1zO4353LHiYOGHafc2/p0pyr3m8/6Nvcn1en3Qpyg3J9Xp90KcvUh0oyVOt7hERSIBERAEREAREQBERAEREAREQBZbauvm+nGtIOmeDwIjxWpWQ2tH0zvuP/I1V1tOWxZR1I7o6dlh9Ae+7yartqptl/UHvu8mq6as+G0o7F2J1pbmVv76wexvkoeN3tH3lSNoXf3h3Y3yChtIg5jL4rxa7fjSt3PZoL/yjsjnQIdJfaHsM5c4xEarm3Dl/e6gOUjlhlpOehjPTpRukT9/tN4LAGtOARIJE5BmfXDW+ELor2wup4MiMLBJdOTI3QM+b8XcctF4KOTu9nn+/sQ4ZuXK30/g7WPkibVUAyk8uNNSQJmTmANQRnMrtfVc0Nw2l7ydeeSAYHXxJXSbxLiHYRMzm7cS2Qcs/VjwMKQ62lzCDAn9rLpOfkInqid4UW4uLs9sn/IUZJq6+x8baH+27+Iq32ceTUdJJ5u8k7wqJxjKQexXOzJl7u7+KjhJSdaKb/LEcVFeDJpGgcshtgPpm9xvzvWvcsltX69vcb8z16GO0vcwYDW9ja3KZs9PuhTVAuL6tT7v4lT16EOlGOp1PcIiKRAIiIAiIgCIiAIiIAiIgCIiALMbW0ek+M+TierGD+C06yO295MpSx8jGwQYkdM5GM9yqrab2LaOpHc69mPUHvu8grlqodlbVTdRgVGk4jliE6Ddqr4BU4fSjsWYjVluRLVddGq7E9kk75I8iodouazMElrszGRcc8z+CuV116WIRJHYYKk6VOTu4r6Iiq1SKspP6sozc9mmA6o2ACecQBIxDPTdK6hc9lgfSVBJcBzjq3HiyjLR/wAVeGhmTjfmI6WQyiR175XE2Y5/SP0jpHLpZ9vOj90cFzwKXyr6Hf8AJrfMyn/saygTylWMognjGQDZ1ELtF02bDPKOIBIEvAlwGYEjWB8FZuspP6x410Ma7/603RlHZUsgewscS4O1mDIylue4gR4p4FL5Ud/ya3zMg0LkszhIxH949sH3qwsd306JJY2CRBzJ813UKeFsSTrmdcyT+K5ldjSpxd4xX0IyrVJK0pM4lZLaj147jfmctaVj9q6zW2gS4A4W5Tnq7cs+O0vc0YHKrn2NrcP1an2fiVYKt2cdNlpnqPzFWS3w6UY6nW9wiIpEAiIgCIiAIiIAiIgCIiAIiIAvNvSvUh9MR0mR7nH816Ssb6R7u5SnTqx0CWnsdEH3j4qqsrwZZSdpI8rpWiRDwJUhlvqMHMrVGR7NR7fIrrt1ADUKNd1lbyknwE5e5eQ1Z3RvSyJ9PaG8g4FloqFo3Oh0jqxAlWrdsLY0Z1ie2lT/AAYuhgE6LlUohdeIl3OeFHsVd4ek620pgAxpNKJ+IXK4/SNeVcS4UImMqTh/rS22FrpyVdc9mFJzqcZTiHYdfjKk8W+BpcyPgriv5GxbtbbiNaP8s/7lxq7WXgGkh1Kfu/zKg0Wr7aSA0k7gqIYqpfNknSj2Pll29tlX9c1p3jk6cj3gr7bdrrUGn+8uLtwaGD5QFlLJQklxbAJJz6zKlUCHOIwwBv4r0eFt34mRUFbkRbPedsrOPK2uu7PQ1akfwzAWhuyzNYNM1SEBlTthaOynIAalZ6rk52JcKSPW9l/qlLun5irRRLqs3JUKbDq1oB7Yz+Klr1o8jznzCIi6cCIiAIiIAiIgCIiAIiIAiIgC6bbZm1abqbui4Qfz7Rqu5EB4ptXdNSzOLHtn2XbnDiPyWWZaSwkt1iQDvg5tnsX6LvCwUrQw06tMPadx8wdQesZrz6+fRUHEus9pLd4ZVGIA9TxmBnvBWOeG+U108QrWkYplumCOqRvCsRXELha/R3elM4hTZUI0NKq3yqYZ3cVWVbmvVoIfYapgHMU3O+SZPYsk8LLsXeLF+ZMtdsAGWaqMLzUxh0YQREZZwZnwXVUsVqaM6FoEgZOoVRAPAkDXryXFtCs2Poa+mHDydQTGgAImc9AorD25E+OPcvLNeDCzFMqHetvLmljS0OyJBdEN3knd/wAqr5Kq8QLJWxTPNp1STBBOQGe78V2WK47a/mtsNqc0kkzRqNBH2ec4AR48V2GEs72IupHudlotJcWwYn4k6f117l30nZKdY9h71eQRYOT4ufVoifAOn4K9sHoutp9ZXo0x1Yqh8Ww0f5lrp0pLyIyrQ7mIqsc+pIJygfn5r0v0ebOve5toqg4WdEH7Thw6gru5fR3ZaEOqOdXcPahtOepjdexxK2DWgAACAMgBoBwVsKOd5Geda6sj6iItBnCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA//9k=" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Moroccan Olives Mix</h3>
+                    <p class="text-gray-600 mb-4">Authentic blend of green and black olives from Morocco, marinated with traditional spices.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">80.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card sweet card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class=" flex items-center justify-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_OpmddQ-50eUmyb49qQ3EYXV1QV5EIsR0WQ&s">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Chocolate Chip Cookies</h3>
+                    <p class="text-gray-600 mb-4">Soft and chewy gluten-free cookies loaded with dark chocolate chips. Made with almond flour.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">70.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card sweet morocco card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-center">
+                    <img src="https://i.pinimg.com/1200x/d1/96/59/d19659ac6899dd9398db85f59a2dbf33.jpg" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Moroccan Honey</h3>
+                    <p class="text-gray-600 mb-4">Pure wildflower honey from the Atlas Mountains. Rich, aromatic, and naturally sweet.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">150.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+            <div class="product-card drinks card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class=" flex items-center justify-center">
+                    <img src="https://i.pinimg.com/736x/b4/2b/e5/b42be5b86d2d03c3fef464e35f9083e4.jpg" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Kombucha Berry Blend</h3>
+                    <p class="text-gray-600 mb-4">Refreshing probiotic drink with mixed berries. Naturally fermented and full of beneficial bacteria.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">40.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card diet card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-center">
+                    <img src="https://i.pinimg.com/1200x/6a/6b/9e/6a6b9e348548172eaaf55c866b1e3c8f.jpg" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Keto Almond Flour</h3>
+                    <p class="text-gray-600 mb-4">Ultra-fine almond flour perfect for ketogenic baking. Low-carb, high-protein, gluten-free.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">140.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card morocco salty card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class=" flex items-center justify-center">
+                    <img src="https://i.pinimg.com/736x/07/7b/18/077b188523ab66cb122fcf884a36b37d.jpg">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Harissa Spice Blend</h3>
+                    <p class="text-gray-600 mb-4">Authentic Moroccan hot chili pepper paste. Perfect for adding heat and flavor to any dish.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">90.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card diet card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdf5WgvxQvfNlpwRtobf_GaZzmUpCt41GE6w&s" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Paleo Granola Mix</h3>
+                    <p class="text-gray-600 mb-4">Grain-free granola with nuts, seeds, and coconut. Perfect for paleo and keto diets.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">110.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card sweet morocco card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-center">
+                    <img src="https://www.curiouscuisiniere.com/wp-content/uploads/2018/03/Arabian-Date-Filled-Cookies-Maamoul-5314.21.jpg.webp" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Moroccan Date Cookies</h3>
+                    <p class="text-gray-600 mb-4">Traditional Moroccan cookies made with dates and almonds. Naturally sweetened and gluten-free.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">80.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card drinks diet card-hover bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="flex items-center justify-center">
+                    <img src="https://www.kroger.com/product/images/large/top/0001111012745" alt="">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2">Sugar-Free Lemonade</h3>
+                    <p class="text-gray-600 mb-4">Refreshing lemonade sweetened with stevia. Perfect for diabetic and low-carb diets.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-green-500">30.99DHS</span>
+                        <div class="flex space-x-2">
+                            <button onclick="addToWishlist(this)" class="p-2 text-gray-400 hover:text-red-500 transition-colors">
+                                <span class="text-xl">🤍</span>
+                            </button>
+                            <button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-bold">Shopping Cart</h2>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-8">
+                <div class="text-4xl mb-4">🛒</div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div id="cart-footer" class="border-t p-6 hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold">Total:</span>
+                <span id="cart-total" class="text-2xl font-bold text-purple-600">00.00DHS</span>
+            </div>
+            <button onclick="showCheckout()" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div id="wishlist-sidebar" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-bold">Wishlist</h2>
+                <button onclick="toggleWishlist()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+        </div>
+        <div id="wishlist-items" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-8">
+                <div class="text-4xl mb-4">❤️</div>
+                <p>Your wishlist is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold mb-2">Checkout</h2>
+                <p class="text-gray-600">Complete your order</p>
+            </div>
+            
+            <form onsubmit="processPayment(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Shipping Address</label>
+                    <textarea required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" rows="3"></textarea>
+                </div>
+                
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <div class="flex items-center">
+                        <span class="text-yellow-600 mr-2">⚠️</span>
+                        <span class="text-sm text-yellow-800">Demo Mode - No actual payment will be processed</span>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-4">
+                    <span class="text-lg font-semibold">Total: <span id="checkout-total" class="text-purple-600">$0.00</span></span>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeCheckout()" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition-colors">Place Order (Demo)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <section id="blog" class="py-16 bg-gray-50 hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Our Blog</h2>
+                <p class="text-xl text-gray-600">Tips, recipes, and insights for your gluten-free journey</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 flex items-center justify-center">
+                        <span class="text-6xl">🥘</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-medium mb-2">RECIPES</div>
+                        <h3 class="text-xl font-semibold mb-3">5 Traditional Moroccan Dishes Made Gluten-Free</h3>
+                        <p class="text-gray-600 mb-4">Discover how to make authentic Moroccan tagines, couscous alternatives, and pastries without gluten...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>March 15, 2025</span>
+                            <span>5 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 flex items-center justify-center">
+                        <span class="text-6xl">🌾</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-medium mb-2">HEALTH</div>
+                        <h3 class="text-xl font-semibold mb-3">Understanding Gluten-Free Flours: A Complete Guide</h3>
+                        <p class="text-gray-600 mb-4">Learn about different gluten-free flour types, their properties, and how to use them in baking...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>March 10, 2025</span>
+                            <span>8 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 flex items-center justify-center">
+                        <span class="text-6xl">🍵</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-medium mb-2">CULTURE</div>
+                        <h3 class="text-xl font-semibold mb-3">The Art of Moroccan Tea: Tradition and Health Benefits</h3>
+                        <p class="text-gray-600 mb-4">Explore the rich tradition of Moroccan mint tea and its numerous health benefits...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>March 5, 2025</span>
+                            <span>6 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 flex items-center justify-center">
+                        <span class="text-6xl">🥗</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-medium mb-2">NUTRITION</div>
+                        <h3 class="text-xl font-semibold mb-3">Keto and Gluten-Free: Perfect Partners for Health</h3>
+                        <p class="text-gray-600 mb-4">How combining ketogenic and gluten-free diets can boost your wellness journey...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>February 28, 2025</span>
+                            <span>7 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 flex items-center justify-center">
+                        <span class="text-6xl">🍪</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-medium mb-2">BAKING</div>
+                        <h3 class="text-xl font-semibold mb-3">Gluten-Free Holiday Baking Made Simple</h3>
+                        <p class="text-gray-600 mb-4">Tips and tricks for creating perfect gluten-free cookies, cakes, and pastries for any celebration...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>February 20, 2025</span>
+                            <span>10 min read</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 flex items-center justify-center">
+                        <span class="text-6xl">🌿</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-medium mb-2">LIFESTYLE</div>
+                        <h3 class="text-xl font-semibold mb-3">Starting Your Gluten-Free Journey: A Beginner's Guide</h3>
+                        <p class="text-gray-600 mb-4">Everything you need to know when transitioning to a gluten-free lifestyle...</p>
+                        <div class="flex justify-between items-center text-sm text-gray-500">
+                            <span>February 15, 2025</span>
+                            <span>12 min read</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-white py-16 hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Get in Touch</h2>
+                <p class="text-gray-600">Have questions about our gluten-free products? We'd love to hear from you!</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form onsubmit="sendMessage(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>General Inquiry</option>
+                            <option>Product Question</option>
+                            <option>Order Support</option>
+                            <option>Wholesale Inquiry</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                        <textarea required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" rows="5" placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors font-medium">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer class="images">
+      <div>
+        <img class="img1" src="https://img.freepik.com/free-vector/vegan-circle-green_78370-2153.jpg" alt="Vegan">
+      </div>
+      <div>
+        <img class="img2" src="img.jpg" alt="Sans Sucres Ajoutés">
+      </div>
+      <div>
+        <img class="img3" src="data:image/png;base64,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" alt="Sans Lactose">
+      </div>
+      <div>
+        <img class="img4" src="data:image/png;base64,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" alt="Sans Gluten">
+      </div>
+      <div>
+        <img class="img5" src="https://i.pinimg.com/736x/af/23/7f/af237fbf947f2e6af5aaf4f73c27c89a.jpg" alt="Keto">
+      </div>
+
+    </footer>
+    
+   <footer class="footer bg-gray-800 text-white py-12 mt-16">
+      
+        <div class="footer1 container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="footer-col">
+                    <h5 class="text-lg font-semibold mb-4 text-white">INFORMATIONS</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Secure payment</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Terms and Conditions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Customer loyalty</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="text-lg font-semibold mb-4 text-white">OUR PRODUCTS</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Promotions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">New Products</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="text-lg font-semibold mb-4 text-white">ABOUT US</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Our Story</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Our Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Site Map</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer3 container mx-auto px-6 mt-8 pt-8 border-t border-gray-700">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="payment-icons flex space-x-4">
+                    <img src="https://i.pinimg.com/1200x/3d/d3/de/3dd3de3c0ea439adcd71d4531e0e181c.jpg" alt="Visa" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                    <img src="https://i.pinimg.com/736x/74/a9/d2/74a9d29b8cdcb2f828d041beeb84ff5a.jpg" alt="Mastercard" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                    <img src="https://www.cmifidelite.ma/assets/img/icons/cmicard.png" alt="CMI Card" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                    <img src="https://i.pinimg.com/736x/01/8c/21/018c2188d4fccfcaf036d124e0115492.jpg" alt="PayPal" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                </div>
+                
+                <div class="footer-social flex space-x-4">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div> 
+            
+            <p class="text-center text-gray-400 mt-6">© 2025 Farmer's Village. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let wishlist = [];
+
+        function showSection(section) {
+            const sections = ['home', 'about', 'products', 'contact', 'blog'];
+            sections.forEach(s => {
+                const element = document.getElementById(s);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            
+            const targetSection = document.getElementById(section);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('text-purple-600');
+                link.classList.add('text-gray-700');
+            });
+            
+            event.target.classList.remove('text-gray-700');
+            event.target.classList.add('text-purple-600');
+        }
+
+        function showCategory(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.className = 'nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100';
+            });
+            
+            event.target.className = 'nav-btn px-6 py-2 rounded-full bg-purple-100 text-purple-700 font-medium transition-colors hover:bg-purple-200';
+            
+            products.forEach(product => {
+                if (category === 'all' || product.classList.contains(category)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const wishlistSidebar = document.getElementById('wishlist-sidebar');
+            
+            wishlistSidebar.classList.add('translate-x-full');
+    
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function toggleWishlist() {
+            const sidebar = document.getElementById('wishlist-sidebar');
+            const cartSidebar = document.getElementById('cart-sidebar');
+            
+            cartSidebar.classList.add('translate-x-full');
+   
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(productCard) {
+            const name = productCard.querySelector('h3').textContent;
+            const price = parseFloat(productCard.querySelector('.text-purple-600').textContent.replace('DHS', ''));
+            
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            showNotification(`${name} added to cart!`, 'success');
+        }
+
+       function addToWishlist(button) {
+    const productCard = button.closest('.product-card');
+    const name = productCard.querySelector('h3').textContent;
+    const priceText = productCard.querySelector('.text-green-500').textContent;
+    const price = parseFloat(priceText.replace('DHS', ''));
+    const heartIcon = button.querySelector('span');
+    
+    const existingItem = wishlist.find(item => item.name === name);
+    if (existingItem) {
+        wishlist = wishlist.filter(item => item.name !== name);
+        heartIcon.textContent = '🤍';
+        showNotification(`${name} removed from wishlist`, 'info');
+    } else {
+        wishlist.push({ name, price });
+        heartIcon.textContent = '❤️';
+        showNotification(`${name} added to wishlist!`, 'success');
+    }
+    
+    updateWishlistDisplay();
+}
+
+function updateWishlistDisplay() {
+    const wishlistItems = document.getElementById('wishlist-items');
+    
+    if (wishlist.length === 0) {
+        wishlistItems.innerHTML = `
+            <div class="text-center text-gray-500 py-8">
+                <div class="text-4xl mb-4">❤️</div>
+                <p>Your wishlist is empty</p>
+            </div>
+        `;
+    } else {
+        wishlistItems.innerHTML = wishlist.map(item => `
+            <div class="flex justify-between items-center py-3 border-b">
+                <div class="flex-1">
+                    <h4 class="font-medium">${item.name}</h4>
+                    <p class="text-sm text-green-500 font-medium">${item.price.toFixed(2)}DHS</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="moveToCart('${item.name}')" class="px-3 py-1 bg-green-500 text-white text-sm rounded hover:bg-green-600">Add to Cart</button>
+                    <button onclick="removeFromWishlist('${item.name}')" class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded hover:bg-gray-300">Remove</button>
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+function moveToCart(name) {
+    const wishlistItem = wishlist.find(item => item.name === name);
+    if (wishlistItem) {
+        const existingCartItem = cart.find(item => item.name === name);
+        if (existingCartItem) {
+            existingCartItem.quantity += 1;
+        } else {
+            cart.push({ ...wishlistItem, quantity: 1 });
+        }
+        updateCartDisplay();
+        showNotification(`${name} moved to cart!`, 'success');
+    }
+}
+
+function removeFromWishlist(name) {
+    wishlist = wishlist.filter(item => item.name !== name);
+    updateWishlistDisplay();
+
+    const productCards = document.querySelectorAll('.product-card');
+    productCards.forEach(card => {
+        if (card.querySelector('h3').textContent === name) {
+            const heartIcon = card.querySelector('[onclick*="addToWishlist"] span');
+            if (heartIcon) heartIcon.textContent = '🤍';
+        }
+    });
+    
+    showNotification(`${name} removed from wishlist`, 'info');
+}
+        function showCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            const checkoutTotal = document.getElementById('checkout-total');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            checkoutTotal.textContent = `$${total.toFixed(2)}`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            
+            showNotification('Demo order placed successfully! 🎉', 'success');
+            cart = [];
+            updateCartDisplay();
+            closeCheckout();
+            toggleCart();
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+            event.target.reset();
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : type === 'info' ? 'bg-blue-500' : 'bg-gray-500';
+            
+            notification.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.remove('translate-x-full'), 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        function toggleMobileMenu() {
+            console.log('Mobile menu toggled');
+        }
+
+        function handleSearch(event) {
+            event.preventDefault();
+            const searchInput = event.target.querySelector('.search-input');
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                showNotification('Please enter a search term', 'info');
+                return;
+            }
+
+            showSection('products');
+            
+            const products = document.querySelectorAll('.product-card');
+            let foundProducts = 0;
+            
+            products.forEach(product => {
+                const productName = product.querySelector('h3').textContent.toLowerCase();
+                const productDescription = product.querySelector('p').textContent.toLowerCase();
+                
+                if (productName.includes(searchTerm) || productDescription.includes(searchTerm)) {
+                    product.style.display = 'block';
+                    foundProducts++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.className = 'nav-btn px-6 py-2 rounded-full text-gray-600 font-medium transition-colors hover:bg-gray-100';
+            });
+            
+            if (foundProducts === 0) {
+                showNotification(`No products found for "${searchTerm}"`, 'info');
+            } else {
+                showNotification(`Found ${foundProducts} product(s) for "${searchTerm}"`, 'success');
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Add to Cart') {
+                const productCard = e.target.closest('.product-card');
+                addToCart(productCard);
+            }
+        });
+
+        function showLogin() {
+            closeSignup();
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLogin() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function showSignup() {
+            closeLogin();
+            document.getElementById('signup-modal').classList.remove('hidden');
+        }
+
+        function closeSignup() {
+            document.getElementById('signup-modal').classList.add('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            
+            showNotification(`Welcome back! Signed in as ${email}`, 'success');
+            closeLogin();
+            
+            const accountLink = document.querySelector('li:has(i.fa-user) span');
+            if (accountLink) {
+                accountLink.textContent = email.split('@')[0];
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'info');
+                return;
+            }
+            
+            showNotification(`Account created successfully! Welcome to Pure & Simple!`, 'success');
+            closeSignup();
+            
+        
+            const accountLink = document.querySelector('li:has(i.fa-user) span');
+            if (accountLink) {
+                accountLink.textContent = email.split('@')[0];
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const accountLink = document.querySelector('li:has(i.fa-user)');
+            if (accountLink) {
+                accountLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showLogin();
+                });
+            }
+        });
+                        
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983b91f811d64c37',t:'MTc1ODY0NjUzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
