@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioPure - Organic Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+       
+       
+        
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-100 min-h-screen">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-bold text-green-600"><img src="https://cdn3.f-cdn.com/contestentries/1895182/43095132/602ea696c9af2_thumb900.jpg" alt="Farmer's Village Logo" class="h-10 w-auto" onerror="this.src=''; this.alt='Farmer\'s Village Logo'; this.style.display='none';"></div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showPage('accueil')" class="nav-btn text-green-700 hover:text-green-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Accueil</button>
+                        <button onclick="showPage('products')" class="nav-btn text-green-700 hover:text-green-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Produits</button>
+                        <button onclick="showPage('contact')" class="nav-btn text-green-700 hover:text-green-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPage('cart')" class="relative bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        🛒
+                        <span id="cart-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center hidden">
+                            <span id="cart-count">0</span>
+                        </span>
+                    </button>
+                    <button onclick="showPage('admin-login')" class="text-green-700 hover:text-green-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        Log in
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="pages-container">
+        <div id="accueil-page" class="page">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-green-800 mb-6">Bienvenue chez Green Village</h1>
+                    <p class="text-xl text-green-600 mb-8">Découvrez nos produits biologiques sans gluten pour une alimentation saine</p>
+                    <button onclick="showPage('products')" class="bg-green-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors">
+                        Découvrir nos produits
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-4"><img src="https://media.istockphoto.com/id/673511620/fr/photo/des-plats-sans-gluten.jpg?s=612x612&w=0&k=20&c=ZHAMJYJan6fSYg31lIH2VKIwqTqfp1V6cTeaRpPkBvY=" alt=""></div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4">Sans Gluten</h3>
+                        <p class="text-green-600">Tous nos produits sont certifiés sans gluten pour votre bien-être</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-4"><img src="https://i.pinimg.com/1200x/8d/d4/0d/8dd40d057e6e170fc371115824d43e1c.jpg" alt=""></div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4">Bio & Naturel</h3>
+                        <p class="text-green-600">Produits biologiques cultivés dans le respect de l'environnement</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                        <div class="text-4xl mb-4"><img src="https://www.lna-sante.com/app/uploads/2021/08/dietetique-et-nutrition-quelles-differences.jpg" alt=""></div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4">Diététique</h3>
+                        <p class="text-green-600">Parfait pour vos régimes alimentaires spéciaux</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="products-page" class="page hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-4xl font-bold text-green-800 mb-8 text-center">Nos Produits Bio</h1>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+                </div>
+            </div>
+        </div>
+
+        <div id="contact-page" class="page hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-4xl font-bold text-green-800 mb-8 text-center">Contactez-nous</h1>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-semibold text-green-800 mb-6">Informations de contact</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-4"></span>
+                                <div>
+                                    <p class="font-semibold">Adresse</p>
+                                    <p class="text-green-600">123 Rue Bio, 75001 Paris</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-4">📞</span>
+                                <div>
+                                    <p class="font-semibold">Téléphone</p>
+                                    <p class="text-green-600">01 23 45 67 89</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-4">✉️</span>
+                                <div>
+                                    <p class="font-semibold">Email</p>
+                                    <p class="text-green-600">contact@biopure.fr</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-semibold text-green-800 mb-6">Envoyez-nous un message</h2>
+                        <form onsubmit="handleContactForm(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 mb-2">Nom</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 mb-2">Message</label>
+                                <textarea rows="4" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cart-page" class="page hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-4xl font-bold text-green-800 mb-8 text-center">Votre Panier</h1>
+                
+                <div id="cart-items" class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-2xl font-semibold text-green-800">Total: </span>
+                        <span id="cart-total" class="text-2xl font-bold text-green-600">00.00DHS </span>
+                    </div>
+                    <button onclick="showPage('payment')" id="checkout-btn" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors disabled:bg-gray-400" disabled>
+                        Procéder au paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="payment-page" class="page hidden">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-4xl font-bold text-green-800 mb-8 text-center">Paiement - DEMO</h1>
+                
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 mb-8">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <span class="text-yellow-500">⚠️</span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-yellow-700">
+                                <strong>Page de démonstration</strong> - Aucun paiement réel ne sera traité. Ceci est un prototype d'interface utilisateur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <form onsubmit="handlePayment(event)" class="space-y-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-green-800 mb-4">Informations de livraison</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-green-700 mb-2">Prénom</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-green-700 mb-2">Nom</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <label class="block text-sm font-medium text-green-700 mb-2">Adresse</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4 mt-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-green-700 mb-2">Code postal</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-green-700 mb-2">Ville</label>
+                                    <input type="text" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold text-green-800 mb-4">Mode de paiement</h3>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="radio" name="payment" value="card" class="mr-3" checked>
+                                    <span>💳 Carte bancaire</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="payment" value="paypal" class="mr-3">
+                                    <span>🅿️ PayPal</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="payment" value="transfer" class="mr-3">
+                                    <span>🏦 Virement bancaire</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t pt-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <span class="text-xl font-semibold text-green-800">Total à payer: </span>
+                                <span id="payment-total" class="text-xl font-bold text-green-600">00.00DHS</span>
+                            </div>
+                            <button type="submit" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors">
+                                Confirmer la commande (DEMO)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-login-page" class="page hidden">
+            <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h1 class="text-3xl font-bold text-green-800 mb-8 text-center">Connexion Admin</h1>
+                    
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-green-700 mb-2">Nom d'utilisateur</label>
+                            <input type="text" id="admin-username" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="admin">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-green-700 mb-2">Mot de passe</label>
+                            <input type="password" id="admin-password" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="admin123">
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors">
+                            Se connecter
+                        </button>
+                    </form>
+                    
+
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-dashboard-page" class="page hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-4xl font-bold text-green-800">Tableau de Bord Admin</h1>
+                    <button onclick="adminLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                        Déconnexion
+                    </button>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">📦</div>
+                            <div>
+                                <p class="text-sm text-gray-600">Produits</p>
+                                <p class="text-2xl font-bold text-green-600" id="total-products">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">🛒</div>
+                            <div>
+                                <p class="text-sm text-gray-600">Commandes</p>
+                                <p class="text-2xl font-bold text-blue-600" id="total-orders">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">👥</div>
+                            <div>
+                                <p class="text-sm text-gray-600">Clients</p>
+                                <p class="text-2xl font-bold text-purple-600" id="total-customers">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center">
+                            <div class="text-3xl mr-4">💰</div>
+                            <div>
+                                <p class="text-sm text-gray-600">Revenus</p>
+                                <p class="text-2xl font-bold text-green-600" id="total-revenue">0€</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg">
+                    <div class="border-b border-gray-200">
+                        <nav class="flex space-x-8 px-6">
+                            <button onclick="showAdminTab('products')" class="admin-tab-btn py-4 px-1 border-b-2 border-green-500 font-medium text-sm text-green-600">
+                                Gestion Produits
+                            </button>
+                            <button onclick="showAdminTab('orders')" class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700">
+                                Commandes
+                            </button>
+                            <button onclick="showAdminTab('customers')" class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700">
+                                Clients
+                            </button>
+                        </nav>
+                    </div>
+        
+                    <div id="admin-products-tab" class="admin-tab p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-semibold text-green-800">Gestion des Produits</h2>
+                            <button onclick="showAddProductForm()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                + Ajouter un produit
+                            </button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Produit</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prix</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stock</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Catégorie</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-products-table" class="bg-white divide-y divide-gray-200">
+                
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-orders-tab" class="admin-tab p-6 hidden">
+                        <h2 class="text-2xl font-semibold text-green-800 mb-6">Commandes Récentes</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">N° Commande</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#001</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Leila Alaoui</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">25/9/2025</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">45.90DHS</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Livrée</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#002</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Nizar Idrissi</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">26/9/2024</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">32.50DHS</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">En cours</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="admin-customers-tab" class="admin-tab p-6 hidden">
+                        <h2 class="text-2xl font-semibold text-green-800 mb-6">Liste des Clients</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nom</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Commandes</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total dépensé</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Leila Alaoui</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">leilaalaoui@email.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">127,40DHS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Nizar Idrissi</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">nizaridrissi@email.com</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">78,90DHS</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-product-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h3 class="text-lg font-semibold text-green-800 mb-4">Ajouter un nouveau produit</h3>
+            <form onsubmit="handleAddProduct(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-green-700 mb-2">Nom du produit</label>
+                    <input type="text" id="new-product-name" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-green-700 mb-2">Prix (DHS)</label>
+                    <input type="number" step="0.01" id="new-product-price" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-green-700 mb-2">Stock</label>
+                    <input type="number" id="new-product-stock" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-green-700 mb-2">Catégorie</label>
+                    <select id="new-product-category" required class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="farine">Farine</option>
+                        <option value="cereales">Céréales</option>
+                        <option value="snacks">Snacks</option>
+                        <option value="boissons">Boissons</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-green-700 mb-2">Image du produit</label>
+                    <input type="file" id="new-product-image" accept="image/*" class="w-full px-3 py-2 border border-green-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <p class="text-xs text-gray-500 mt-1">Formats acceptés: JPG, PNG, GIF</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors">
+                        Ajouter
+                    </button>
+                    <button type="button" onclick="hideAddProductForm()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-400 transition-colors">
+                        Annuler
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+      
+   <footer class="footer bg-gray-800 text-white py-12 mt-16">
+      
+        <div class="footer1 container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="footer-col">
+                    <h5 class="text-lg font-semibold mb-4 text-white">INFORMATIONS</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Paiement sécurisé</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Termes et conditions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Fidélisation des clients</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="text-lg font-semibold mb-4 text-white">Notre produits</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Promotions</a></li>
+
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5 class="text-lg font-semibold mb-4 text-white">À propos de nous</h5>
+                    <ul class="space-y-2">
+
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Presse</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer3 container mx-auto px-6 mt-8 pt-8 border-t border-gray-700">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="payment-icons flex space-x-4">
+                    <img src="https://i.pinimg.com/1200x/3d/d3/de/3dd3de3c0ea439adcd71d4531e0e181c.jpg" alt="Visa" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                    <img src="https://i.pinimg.com/736x/74/a9/d2/74a9d29b8cdcb2f828d041beeb84ff5a.jpg" alt="Mastercard" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                    <img src="https://www.cmifidelite.ma/assets/img/icons/cmicard.png" alt="CMI Card" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                    <img src="https://i.pinimg.com/736x/01/8c/21/018c2188d4fccfcaf036d124e0115492.jpg" alt="PayPal" class="h-8 w-auto rounded" onerror="this.src=''; this.alt='Payment method'; this.style.display='none';">
+                </div>
+                
+                <div class="footer-social flex space-x-4">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div> 
+            
+            <p class="text-center text-gray-400 mt-6">© 2025 Farmer's Village. All Rights Reserved</p>
+        </div>
+
+    </footer>
+
+    <script>
+        let currentPage = 'accueil';
+        let cart = [];
+        let isAdminLoggedIn = false;
+        let currentAdminTab = 'products';
+    
+        let products = [
+            {
+                id: 1,
+                name: "Farine de riz sans gluten",
+                price: 80.90,
+                image: "https://www.greenvillage.ma/vyckungy/2024/09/mvsg_4981_riz_demi_complet_500g_2017-scaled-1.jpg",
+                category: "farine",
+                stock: 45
+            },
+            {
+                id: 2,
+                name: "Farine d'amande bio",
+                price: 120.50,
+                image: "https://media.naturalia.fr/media/catalog/product/cache/92d3ef1420f22584d764d2b01ae36138/3/7/3770012380397.jpg",
+                description: "Farine d'amande finement moulue, riche en protéines",
+                category: "farine",
+                stock: 60
+            },
+            {
+                id: 3,
+                name: "Céréales quinoa croustillant",
+                price: 60.80,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkhIeLH048PkKYPv7hX-GUjhmOO7xoZQjO3A&s",
+                description: "Céréales de quinoa bio pour un petit-déjeuner nutritif",
+                category: "cereales",
+                stock: 30
+            },
+            {
+                id: 4,
+                name: "Crackers aux graines",
+                price: 40.20,
+                image: "https://yummix.fr/wp-content/uploads/2022/03/crackers-de-graines.jpg",
+                description: "Crackers bio aux graines de tournesol et sésame",
+                category: "snacks",
+                stock: 50
+            },
+            {
+                id: 5,
+                name: "Pâtes de lentilles",
+                price: 5.90,
+                image: "data:image/jpeg;base64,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",
+                description: "Pâtes bio à base de farine de lentilles, sans gluten",
+                category: "cereales",
+                stock: 15
+            },
+            {
+                id: 6,
+                name: "Thé vert détox",
+                price: 9.50,
+                image: "https://fr.clipper.madriver.app/app/uploads/2020/01/The_Vert_Detox_Bio_withshadow-1200x1200.png",
+                description: "Mélange de thé vert bio aux plantes détoxifiantes",
+                category: "boissons",
+                stock: 40
+            }
+        ];
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            const targetPage = document.getElementById(pageName + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('fade-in');
+                currentPage = pageName;
+                if (pageName === 'products') {
+                    loadProducts();
+                } else if (pageName === 'cart') {
+                    loadCart();
+                } else if (pageName === 'payment') {
+                    loadPayment();
+                } else if (pageName === 'admin-dashboard') {
+                    if (isAdminLoggedIn) {
+                        loadAdminDashboard();
+                    } else {
+                        showPage('admin-login');
+                    }
+                }
+            }
+        }
+        function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow';
+                productCard.innerHTML = `
+                    <div class="w-full h-32 mb-4 flex items-center justify-center bg-gray-100 rounded-lg">
+                        <img src="${product.image}" alt="${product.name}" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="text-4xl hidden">📦</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800 mb-2">${product.name}</h3>
+                    <p class="text-green-600 mb-4">${product.description}</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-green-600">${product.price.toFixed(2)} €</span>
+                        <span class="text-sm text-gray-500">Stock: ${product.stock}</span>
+                    </div>
+                    <button onclick="addToCart(${product.id})" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors ${product.stock === 0 ? 'opacity-50 cursor-not-allowed' : ''}" ${product.stock === 0 ? 'disabled' : ''}>
+                        ${product.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier'}
+                    </button>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product && product.stock > 0) {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    if (existingItem.quantity < product.stock) {
+                        existingItem.quantity++;
+                    }
+                } else {
+                    cart.push({...product, quantity: 1});
+                }
+                updateCartCount();
+                
+                const cartBtn = document.querySelector('button[onclick="showPage(\'cart\')"]');
+                cartBtn.classList.add('cart-bounce');
+                setTimeout(() => cartBtn.classList.remove('cart-bounce'), 300);
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            if (currentPage === 'cart') {
+                loadCart();
+            }
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            const product = products.find(p => p.id === productId);
+            if (item && product) {
+                const newQuantity = item.quantity + change;
+                if (newQuantity > 0 && newQuantity <= product.stock) {
+                    item.quantity = newQuantity;
+                } else if (newQuantity <= 0) {
+                    removeFromCart(productId);
+                    return;
+                }
+                updateCartCount();
+                if (currentPage === 'cart') {
+                    loadCart();
+                }
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartBadge = document.getElementById('cart-badge');
+            const cartCount = document.getElementById('cart-count');
+            
+            cartCount.textContent = count;
+            
+            if (count > 0) {
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+        }
+
+        function loadCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-500 py-8">Votre panier est vide</p>';
+                cartTotal.textContent = '00.00 DHS';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = '';
+            
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-center justify-between border-b pb-4 mb-4';
+                itemDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 mr-4 flex items-center justify-center bg-gray-100 rounded-lg">
+                            <img src="${item.image}" alt="${item.name}" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="text-2xl hidden">📦</div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-green-800">${item.name}</h4>
+                            <p class="text-green-600">${item.price.toFixed(2)} DHS × ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                        <span class="mx-2 font-semibold">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                        <button onclick="removeFromCart(${item.id})" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition-colors ml-4">Supprimer</button>
+                    </div>
+                `;
+                cartItems.appendChild(itemDiv);
+            });
+            
+            cartTotal.textContent = total.toFixed(2) + ' €';
+            checkoutBtn.disabled = false;
+        }
+
+        function loadPayment() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('payment-total').textContent = total.toFixed(2) + ' DHS';
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais');
+            event.target.reset();
+        }
+
+        function handlePayment(event) {
+            event.preventDefault();
+            alert('Commande confirmée ! (Démonstration - aucun paiement réel effectué)');
+            cart = [];
+            updateCartCount();
+            showPage('accueil');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                isAdminLoggedIn = true;
+                showPage('admin-dashboard');
+            } else {
+                alert('Identifiants incorrects');
+            }
+        }
+
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            showPage('accueil');
+        }
+
+        function loadAdminDashboard() {
+            loadAdminProducts();
+            showAdminTab('products');
+        }
+
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            document.getElementById(`admin-${tabName}-tab`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('border-green-500', 'text-green-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-green-500', 'text-green-600');
+            
+            currentAdminTab = tabName;
+        }
+
+        function loadAdminProducts() {
+            const tbody = document.getElementById('admin-products-table');
+            tbody.innerHTML = '';
+            
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 mr-3 flex items-center justify-center bg-gray-100 rounded">
+                                <img src="${product.image}" alt="${product.name}" class="max-w-full max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="text-lg hidden">📦</div>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">${product.name}</div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${product.price.toFixed(2)}DHS</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${product.stock}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${product.category}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editProduct(${product.id})" class="text-indigo-600 hover:text-indigo-900 mr-3">Modifier</button>
+                        <button onclick="deleteProduct(${product.id})" class="text-red-600 hover:text-red-900">Supprimer</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function showAddProductForm() {
+            document.getElementById('add-product-modal').classList.remove('hidden');
+            document.getElementById('add-product-modal').classList.add('flex');
+        }
+
+        function hideAddProductForm() {
+            document.getElementById('add-product-modal').classList.add('hidden');
+            document.getElementById('add-product-modal').classList.remove('flex');
+        }
+
+        function handleAddProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('new-product-name').value;
+            const price = parseFloat(document.getElementById('new-product-price').value);
+            const stock = parseInt(document.getElementById('new-product-stock').value);
+            const category = document.getElementById('new-product-category').value;
+            const imageFile = document.getElementById('new-product-image').files[0];
+            
+            let imageUrl = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxyZWN0IHg9IjM1IiB5PSIzNSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNSIgZmlsbD0iIzIyQzU1RSIvPgo8L3N2Zz4=';
+            
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newProduct = {
+                        id: products.length + 1,
+                        name: name,
+                        price: price,
+                        stock: stock,
+                        category: category,
+                        image: e.target.result,
+                        description: `Nouveau produit bio: ${name}`
+                    };
+                    
+                    products.push(newProduct);
+                    loadAdminProducts();
+                    hideAddProductForm();
+                    event.target.reset();
+                 
+                    document.getElementById('total-products').textContent = products.length;
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                const newProduct = {
+                    id: products.length + 1,
+                    name: name,
+                    price: price,
+                    stock: stock,
+                    category: category,
+                    image: imageUrl,
+                    description: `Nouveau produit bio: ${name}`
+                };
+                
+                products.push(newProduct);
+                loadAdminProducts();
+                hideAddProductForm();
+                event.target.reset();
+                
+                document.getElementById('total-products').textContent = products.length;
+            }
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                const newPrice = prompt('Nouveau prix:', product.price);
+                const newStock = prompt('Nouveau stock:', product.stock);
+                
+                if (newPrice !== null && newStock !== null) {
+                    product.price = parseFloat(newPrice) || product.price;
+                    product.stock = parseInt(newStock) || product.stock;
+                    loadAdminProducts();
+                    if (currentPage === 'products') {
+                        loadProducts();
+                    }
+                }
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+                products = products.filter(p => p.id !== id);
+                loadAdminProducts();
+                if (currentPage === 'products') {
+                    loadProducts();
+                }
+                document.getElementById('total-products').textContent = products.length;
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('accueil');
+            updateCartCount();
+            document.getElementById('total-products').textContent = products.length;
+        });
+    </script>
+</body>
+</html>
